@@ -10,3 +10,10 @@ There is a bug in the examples - `install-examples` target ignores `$(DESTDIR)` 
 
 Fails to include `-lsz` when linking `hdf5` with SZIP support. Requires explicit `LIBS=-lsz` to fix.
 
+### GDAL 3.1.1
+
+* Fails to include `-lsqlite3` when linking PROJ6
+* Fails to include `-lsz` when checking for HDF5.
+* Uses incorrect flags when checking for GEOS, it completely ignores `geos-config --static-clibs` and `--clibs` and hard-codes `-lgeos_c`. To make things worse, the test for GEOS is so broken that it ignores `LIBS` (replaces it instead of adding) so can't be fixed without patching.
+* uses `libpq` without checking
+

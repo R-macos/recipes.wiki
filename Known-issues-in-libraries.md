@@ -1,3 +1,6 @@
+The following are various bugs in libraries that we provide recipes for. Ideally, those should be addressed upstream are none of them are macOS-specific, pretty much all of them are due to broken detection of flags for statically built libraries and thus equally present on Linux.
+
+
 ### hdf4 4.2.15
 
 Tests Fortran with `/usr/local/lib` but fails to include it when linking. Requires explicit `LIBS=-L/usr/local/lib` to fix.

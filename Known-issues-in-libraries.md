@@ -1,9 +1,11 @@
-The following are various bugs in libraries that we provide recipes for. Ideally, those should be addressed upstream as none of them are macOS-specific, majority of them are due to broken detection of flags for statically built libraries and thus equally present on Linux.
+The following are various issues with libraries that we provide recipes for. Ideally, those should be addressed upstream as none of them are macOS-specific, many of them are due to incorrect handling of statically built libraries and thus equally present on Linux.
 
 
 ### hdf4 4.2.15
 
 Tests Fortran with `/usr/local/lib` but fails to include it when linking. Requires explicit `LIBS=-L/usr/local/lib` to fix.
+
+Requires `--disable-netcdf` otherwise any dependency that uses both HDF4 and NetCDF will fail with duplicate symbols.
 
 ### hdf5 1.12.0
 

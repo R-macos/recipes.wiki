@@ -14,6 +14,6 @@ Fails to include `-lsz` when linking `hdf5` with SZIP support. Requires explicit
 
 * Fails to include `-lsqlite3` when linking PROJ6
 * Fails to include `-lsz` when checking for HDF5.
-* Uses incorrect flags when checking for GEOS, it completely ignores `geos-config --static-clibs` and `--clibs` and hard-codes `-lgeos_c`. To make things worse, the test for GEOS is so broken that it ignores `LIBS` (replaces it instead of adding) so can't be fixed without patching.
-* uses `libpq` without checking
+* Uses incorrect flags when checking for GEOS, it completely ignores `geos-config --static-clibs` and `--clibs` and hard-codes `-lgeos_c`. To make things worse, the test for GEOS is so broken that it ignores `LIBS` (replaces it instead of adding) so can't be fixed without patching. (It also requires `-lstdc++` since it uses C compiler to link a C++ library, but arguably that should be really fixed by GEOS on `--static-clibs`).
+* uses `libpq` without checking (more precisely `libpq-fe.h` which is in `/usr/local/pgsql/include` and thus not detected by default, requires `CPPLFAGS=-I/usr/local/pgsql/include`).
 

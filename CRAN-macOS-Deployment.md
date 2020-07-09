@@ -6,4 +6,4 @@ Considerations of additional tools and libraries that are required for some pack
 
 * iODBC - requires headers from https://opensource.apple.com/tarballs/iodbc/iodbc-42.6.tar.gz - libraries are already present in the system. There are two sets - the ones in `mac` have an extra `iODBC` prefix but packages like `RODBC` don't work with them unless they are sym-linked one level down like the regular ones.
 
-* BioConductor - some packages rely on BioConductor. We maintain a separate library with BioC package built using the same process. 
+* BioConductor - some packages rely on [BioConductor](https://www.bioconductor.org/). We maintain a separate library with BioC package built using the same process. 
